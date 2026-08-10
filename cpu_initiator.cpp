@@ -1,4 +1,17 @@
 #include "cpu_initiator.h"
+#include "qk_debug_utils.h"
+
+namespace {
+
+void log_quantum_state(const char* label,
+                       const tlm_utils::tlm_quantumkeeper& quantum_keeper)
+{
+    std::cout << "[QK] " << label << ": "
+              << babysoc::debug::qk_time_summary(quantum_keeper)
+              << std::endl;
+}
+
+} // namespace
 
 CPU::CPU(sc_core::sc_module_name name)
     : sc_module(name), cpu_init_socket("cpu_init_socket")
@@ -9,7 +22,9 @@ CPU::CPU(sc_core::sc_module_name name)
 void CPU::sync_if_needed()
 {
     if (quantum_keeper.need_sync()) {
+        log_quantum_state("before sync", quantum_keeper);
         quantum_keeper.sync();
+        log_quantum_state("after sync", quantum_keeper);
     }
 }
 
@@ -18,6 +33,7 @@ void CPU::cpu_process()
     tlm::tlm_generic_payload trans;
     quantum_keeper.reset();
     std::cout << "CPU Booting up..." << std::endl;
+    log_quantum_state("reset", quantum_keeper);
 
     // writing 1 to timer
     uint32_t data = 1;
@@ -112,4 +128,5 @@ void CPU::cpu_process()
     std::cout << std::hex << "RAM read data: " << ramReadData << std::dec << std::endl;
 
     quantum_keeper.sync();
+    log_quantum_state("complete", quantum_keeper);
 }

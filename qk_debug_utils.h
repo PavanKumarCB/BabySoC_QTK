@@ -35,9 +35,8 @@ bool qk_need_sync(const tlm_utils::tlm_quantumkeeper& quantum_keeper)
     return quantum_keeper.need_sync();
 }
 
-const char* qk_time_summary(const tlm_utils::tlm_quantumkeeper& quantum_keeper)
+std::string qk_time_summary(const tlm_utils::tlm_quantumkeeper& quantum_keeper)
 {
-    static std::string summary;
     std::ostringstream stream;
 
     stream << "kernel_ns=" << qk_kernel_time_ns()
@@ -46,8 +45,7 @@ const char* qk_time_summary(const tlm_utils::tlm_quantumkeeper& quantum_keeper)
            << " global_quantum_ns=" << qk_global_quantum_ns()
            << " need_sync=" << std::boolalpha << qk_need_sync(quantum_keeper);
 
-    summary = stream.str();
-    return summary.c_str();
+    return stream.str();
 }
 
 } // namespace debug
