@@ -116,6 +116,10 @@ the router plus 15 ns in RAM. The appended 1 µs increments in the CPU thread
 are used to exercise the quantum keeper's synchronization behavior while the
 timer is running.
 
+## Debug Branch
+
+The separate `debug` branch prints debug logs for tracking the quantum timekeeper and records each instance in which the CPU initiator synchronizes with the SystemC kernel.
+
 ## Waveforms
 
 ### VCD Waveform Trace
