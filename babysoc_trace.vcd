@@ -1,0 +1,63 @@
+$date
+     Aug 10, 2026       18:09:25
+$end
+
+$version
+ SystemC 2.3.3-Accellera --- Jun 24 2026 19:19:39
+$end
+
+$timescale
+     1 ps
+$end
+
+$scope module SystemC $end
+$scope module timer $end
+$var wire    1  aaaaa  running       $end
+$var wire   32  aaaab  counter [31:0]  $end
+$upscope $end
+$upscope $end
+$enddefinitions  $end
+
+$comment
+All initial values are dumped below at time 0 sec = 0 timescale units.
+$end
+
+$dumpvars
+1aaaaa
+b0 aaaab
+$end
+
+#1000000
+b1 aaaab
+
+#2000000
+b10 aaaab
+
+#3000000
+b11 aaaab
+
+#4000000
+b100 aaaab
+
+#5000000
+b101 aaaab
+
+#6000000
+b110 aaaab
+
+#7000000
+b111 aaaab
+
+#8000000
+b1000 aaaab
+
+#9000000
+b1001 aaaab
+
+#10000000
+b1010 aaaab
+
+#10005000
+0aaaaa
+
+#30060000
