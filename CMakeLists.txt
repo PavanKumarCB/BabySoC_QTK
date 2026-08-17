@@ -10,7 +10,7 @@ set(CMAKE_CXX_STANDARD 17)
 
 # 2. DEFINE SYSTEMC PATH (CRITICAL STEP)
 # Update this to where SystemC is installed in your environment.
-set(SYSTEMC_HOME "/home/pavan/systemc-2.3.3")
+set(SYSTEMC_HOME "/usr")
 if(NOT EXISTS "${SYSTEMC_HOME}/include/systemc.h")
     message(FATAL_ERROR "SystemC header not found at ${SYSTEMC_HOME}/include/systemc.h")
 endif()
