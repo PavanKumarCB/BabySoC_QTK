@@ -16,6 +16,12 @@ private:
     tlm_utils::tlm_quantumkeeper quantum_keeper;
     void sync_if_needed();
     void cpu_process();
+    tlm::tlm_dmi dmi_data;
+    bool dmi_valid;
+
+    void invalidate_direct_mem_ptr(sc_dt::uint64 start_range, sc_dt::uint64 end_range);
+    void write32(sc_dt::uint64 addr, uint32_t value);
+    uint32_t read32(sc_dt::uint64 addr);
 };
 
 #endif // !BABYSOC_CPU_H
