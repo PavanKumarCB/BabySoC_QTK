@@ -5,7 +5,7 @@
 #include "ram.h"
 
 RAM::RAM(sc_core::sc_module_name name, unsigned int memSize)
-: sc_module(name), size(memSize), ram_target_socket("ram_target_socket")
+: sc_module(name), ram_target_socket("ram_target_socket"), size(memSize)
 {
     memory = new unsigned char[size];
     memset(memory, 0, size); // sets all elements in memory to 0

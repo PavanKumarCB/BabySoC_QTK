@@ -1,5 +1,4 @@
 #include "router.h"
-#include "ram.h"
 #include <tlm_core/tlm_2/tlm_generic_payload/tlm_gp.h>
 
 Router::Router(sc_core::sc_module_name name) 
